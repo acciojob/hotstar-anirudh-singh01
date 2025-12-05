@@ -23,8 +23,31 @@ public class WebSeriesService {
         //Incase the seriesName is already present in the Db throw Exception("Series is already present")
         //use function written in Repository Layer for the same
         //Dont forget to save the production and webseries Repo
+        if (webSeriesRepository.findBySeriesName(webSeriesEntryDto.getSeriesName()) != null){
+            throw new Exception("Series is already present");
+        }
 
-        return null;
+        ProductionHouse productionHouse = productionHouseRepository.findById(webSeriesEntryDto.getProductionHouseId()).get();
+
+        WebSeries webSeries = new WebSeries();
+        webSeries.setSeriesName(webSeriesEntryDto.getSeriesName());
+        webSeries.setAgeLimit(webSeriesEntryDto.getAgeLimit());
+        webSeries.setRating(webSeriesEntryDto.getRating());
+        webSeries.setSubscriptionType(webSeriesEntryDto.getSubscriptionType());
+        webSeries.setProductionHouse(productionHouse);
+
+        productionHouse.getWebSeriesList().add(webSeries);
+
+        double sum = 0;
+        for (WebSeries s: productionHouse.getWebSeriesList()){
+            sum += s.getRating();
+        }
+        double avg = sum / productionHouse.getWebSeriesList().size();
+        productionHouse.setRatings(avg);
+
+        productionHouseRepository.save(productionHouse);
+
+        return webSeriesRepository.findBySeriesName(webSeries.getSeriesName()).getId();
     }
 
 }
