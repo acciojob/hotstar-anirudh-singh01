@@ -62,10 +62,6 @@ public class SubscriptionService {
         User user = userRepository.findById(userId).get();
         Subscription subscription = user.getSubscription();
 
-        if (subscription == null) {
-            throw new Exception("User has no subscription");
-        }
-
         SubscriptionType currentType = subscription.getSubscriptionType();
         int screens = subscription.getNoOfScreensSubscribed();
 

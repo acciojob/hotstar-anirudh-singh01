@@ -26,7 +26,6 @@ public class ProductionHouse {
     }
 
     public ProductionHouse() {
-        this.webSeriesList = new ArrayList<>();
     }
 
     public int getId() {

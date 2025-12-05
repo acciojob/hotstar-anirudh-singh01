@@ -34,8 +34,6 @@ public class UserService {
         // and subscriptionType
         // Hint: Take out all the Webseries from the WebRepository
         User user = userRepository.findById(userId).get();
-        if (user.getSubscription() == null)
-            return 0;
         SubscriptionType userType = user.getSubscription().getSubscriptionType();
         int userAge = user.getAge();
 
