@@ -17,7 +17,7 @@ public class ProductionHouse {
 
     private double ratings;
 
-    @OneToMany(mappedBy = "productionHouse",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "productionHouse", cascade = CascadeType.ALL)
     private List<WebSeries> webSeriesList;
 
     public ProductionHouse(String name) {
@@ -26,6 +26,7 @@ public class ProductionHouse {
     }
 
     public ProductionHouse() {
+        this.webSeriesList = new ArrayList<>();
     }
 
     public int getId() {
